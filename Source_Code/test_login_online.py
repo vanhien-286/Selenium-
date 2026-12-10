@@ -13,14 +13,37 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), "data_web.csv")
+BASE_URL = "https://www.demo.guru99.com/V4/"
+VALID_USER_ID = "mngr670320"
+VALID_PASSWORD = "rugUqYs"
+INVALID_USER_ID = "invalid123"
+INVALID_PASSWORD = "wrong123"
 WAIT_TIME = 15
 OBSERVE_SECONDS = float(os.environ.get("SELENIUM_OBSERVE_SECONDS", "2"))
-TC8_ALERT_HOLD_SECONDS = 10
+LOGIN_HOLD_SECONDS = 3
 MANAGER_PATH = "/manager/"
 USER_ID = (By.NAME, "uid")
 PASSWORD = (By.NAME, "password")
 LOGIN_BUTTON = (By.NAME, "btnLogin")
 RESET_BUTTON = (By.NAME, "btnReset")
+
+TEST_CREDENTIALS = {
+    "TC_LOGIN_001": ("", ""),
+    "TC_LOGIN_002": (VALID_USER_ID, VALID_PASSWORD),
+    "TC_LOGIN_003": (INVALID_USER_ID, VALID_PASSWORD),
+    "TC_LOGIN_004": (VALID_USER_ID, INVALID_PASSWORD),
+    "TC_LOGIN_005": (INVALID_USER_ID, INVALID_PASSWORD),
+    "TC_LOGIN_006": ("", ""),
+    "TC_LOGIN_007": ("", VALID_PASSWORD),
+    "TC_LOGIN_008": (VALID_USER_ID, ""),
+    "TC_LOGIN_009": (VALID_USER_ID + " ", VALID_PASSWORD),
+    "TC_LOGIN_010": (VALID_USER_ID, VALID_PASSWORD + " "),
+    "TC_LOGIN_011": (VALID_USER_ID, VALID_PASSWORD),
+    "TC_LOGIN_012": ("", VALID_PASSWORD),
+    "TC_LOGIN_013": (VALID_USER_ID, VALID_PASSWORD),
+    "TC_LOGIN_014": (VALID_USER_ID.upper(), VALID_PASSWORD),
+    "TC_LOGIN_015": (VALID_USER_ID, VALID_PASSWORD.upper()),
+}
 
 
 def load_test_cases():
@@ -43,14 +66,6 @@ def load_test_cases():
     if header_index is None:
         raise ValueError(f"Could not find the 'TC ID' header in {DATA_FILE}")
 
-    global BASE_URL
-    BASE_URL = next(
-        (row[1].strip() for row in rows[:header_index]
-         if len(row) > 1 and row[0].strip() == "URL"),
-        None,
-    )
-    if not BASE_URL:
-        raise ValueError(f"Could not find the website URL in {DATA_FILE}")
     header = [column.strip() for column in rows[header_index]]
     cases = []
     for values in rows[header_index + 1 :]:
@@ -59,32 +74,18 @@ def load_test_cases():
         case = dict(zip(header, values))
         case["id"] = case["TC ID"].strip()
         case["description"] = case["Test Case"].strip()
-        case["credentials"] = parse_credentials(case.get("Test Data", ""))
+        if case["id"] not in TEST_CREDENTIALS:
+            raise ValueError(f"No credentials configured for {case['id']}")
+        case["credentials"] = {
+            "userid": TEST_CREDENTIALS[case["id"]][0],
+            "password": TEST_CREDENTIALS[case["id"]][1],
+        }
         cases.append(case)
 
     if len(cases) != 15:
         raise ValueError(f"Expected 15 test cases in {DATA_FILE}, found {len(cases)}")
 
-    print(f"Loaded {len(cases)} test cases from {os.path.basename(DATA_FILE)}:")
-    for case in cases:
-        print(f"  {case['id']}: {case['description']}")
     return cases
-
-
-def parse_credentials(test_data):
-    credentials = {"userid": "", "password": ""}
-    for line in test_data.splitlines():
-        label, separator, value = line.partition(":")
-        key = label.strip().casefold()
-        if not separator or key not in credentials:
-            continue
-        value = value.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-            value = value[1:-1]
-        if value.casefold() in {"r?ng", "rong", "empty"}:
-            value = ""
-        credentials[key] = value
-    return credentials
 
 
 TEST_CASES = load_test_cases()
@@ -173,6 +174,7 @@ def test_login_function(driver, case, record_property):
     else:
         wait.until(EC.element_to_be_clickable(LOGIN_BUTTON)).click()
 
+    time.sleep(LOGIN_HOLD_SECONDS)
     result, response = submit_and_get_outcome(driver)
 
     if test_id in {"TC_LOGIN_002", "TC_LOGIN_009", "TC_LOGIN_013"}:
@@ -182,24 +184,22 @@ def test_login_function(driver, case, record_property):
             record_property("actual_result", actual)
             pytest.fail(actual)
         if result != "success":
-            actual = f"No login response; browser remained at {response}"
+            actual = "No login response; browser remained on the current page."
             record_property("actual_result", actual)
             pytest.fail(actual)
-        actual = f"Login succeeded; Manager page URL: {response}"
+        actual = "Login succeeded; Manager page displayed."
         record_property("actual_result", actual)
         return
 
     if result == "success":
-        actual = f"Login succeeded unexpectedly; Manager page URL: {response}"
+        actual = "Login succeeded unexpectedly; Manager page displayed."
         record_property("actual_result", actual)
         pytest.fail(actual)
     if result != "alert":
-        actual = f"No error alert appeared; browser remained at {response}"
+        actual = "No error alert appeared; browser remained on the current page."
         record_property("actual_result", actual)
         pytest.fail(actual)
 
-    if test_id == "TC_LOGIN_008":
-        time.sleep(TC8_ALERT_HOLD_SECONDS)
     driver.switch_to.alert.accept()
     actual = f"Login rejected; alert: {response}"
     record_property("actual_result", actual)
@@ -208,4 +208,4 @@ def test_login_function(driver, case, record_property):
 
 
 if __name__ == "__main__":
-    raise SystemExit(pytest.main(["-s", "-v", __file__, *sys.argv[1:]]))
+    raise SystemExit(pytest.main([__file__, *sys.argv[1:]]))

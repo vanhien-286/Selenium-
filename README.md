@@ -70,11 +70,36 @@ hoặc dùng đường dẫn tương đối bắt đầu bằng `.\`.
 
 ## Kết quả
 
-Sau khi chạy, kết quả thực tế được ghi vào
-`Source_Code/test_result.csv`, gồm mã testcase, trạng thái Pass/Fail,
-kết quả quan sát được và chi tiết lỗi nếu có. Mỗi lần chạy sẽ ghi đè kết quả
-của lần chạy trước. File này được loại khỏi GitHub vì là kết quả sinh ra tại
-máy chạy; mỗi người chạy sẽ tự tạo kết quả của mình.
+URL và thông tin đăng nhập dùng cho các testcase được cấu hình trong
+`Source_Code/test_login_online.py`. File `Source_Code/data_web.csv` chỉ chứa
+dữ liệu mô tả testcase; sau khi chạy, cột `Actual Result` và `Status` trong
+chính file này được cập nhật cho những testcase vừa chạy.
+Đóng `data_web.csv` trong WPS/Excel trước khi chạy để các ứng dụng này không
+khóa file và ngăn pytest ghi kết quả.
+Sau mỗi testcase, Chrome được đóng, kết quả được ghi ngay vào CSV, rồi chương
+trình chờ 2 giây mới mở testcase tiếp theo. Có thể đổi thời gian chờ bằng:
+
+```powershell
+$env:SELENIUM_BETWEEN_TESTS_SECONDS = "5"
+```
+
+Để in dữ liệu testcase cùng trạng thái và kết quả thực tế gần nhất:
+
+```powershell
+python .\Source_Code\read.py
+```
+
+Nếu terminal đang ở thư mục `Source_Code`, dùng:
+
+```powershell
+python .\read.py
+```
+
+Trước khi chạy, danh sách testcase cùng mô tả được hiển thị một lần. Mỗi testcase
+hiện `[TC_LOGIN_001] ...` khi bắt đầu; sau khi Chrome đóng và CSV được cập nhật,
+pytest in `PASSED` hoặc `FAILED`. Traceback dài bị ẩn và cuối lượt chạy có tổng kết.
+Sau dòng `BẮT ĐẦU QUÁ TRÌNH KIỂM THỬ`, chương trình chờ 1,5 giây rồi chờ thêm
+1 giây trước khi hiển thị testcase đầu tiên.
 
 Guru99 là website demo công khai, nên phản hồi có thể thay đổi hoặc không ổn
 định. Pass nghĩa là kết quả thực tế khớp với kỳ vọng của testcase, không chỉ

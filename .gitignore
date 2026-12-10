@@ -9,7 +9,6 @@ __pycache__/
 .pytest_cache/
 
 # Local test outputs
-Source_Code/test_result.csv
 Source_Code/report.html
 
 # Local editor and operating-system files
