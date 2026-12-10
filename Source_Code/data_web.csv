@@ -1,0 +1,154 @@
+TEST CASE – LOGIN FUNCTION,,,,,,,,,,,,,,,,,,,,,
+1. Thông tin chung,,,,,,,,,,,,,,,,,,,,,
+Thu?c tính,N?i dung,,,,,,,,,,,,,,,,,,,,
+Project,Guru99 Bank V4,,,,,,,,,,,,,,,,,,,,
+Module,Login,,,,,,,,,,,,,,,,,,,,
+URL,https://www.demo.guru99.com/V4/,,,,,,,,,,,,,,,,,,,,
+UserID h?p l?,mngr670320,,,,,,,,,,,,,,,,,,,,
+Password h?p l?,rugUqYs,,,,,,,,,,,,,,,,,,,,
+Automation Tool,Selenium WebDriver,,,,,,,,,,,,,,,,,,,,
+Programming Language,Java,,,,,,,,,,,,,,,,,,,,
+Test Framework,TestNG,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+TC ID,Test Case,Preconditions,Test Data,Test Steps,Expected Result,Actual Result d? xu?t,Status,,,,,,,,,,,,,,
+TC_LOGIN_001,Ki?m tra các thành ph?n trên trang Login,Có Internet; Chrome và Selenium WebDriver dã du?c c?u hình; website ho?t d?ng.,URL: https://www.demo.guru99.com/V4/,"1. M? trình duy?t Chrome.
+2. Nh?p URL vào thanh d?a ch?.
+3. Nh?n Enter.
+4. Ch? trang t?i hoàn t?t.
+5. Ki?m tra tiêu d? trang.
+6. Ki?m tra tru?ng UserID, Password và hai nút Login, Reset.","Trang Login hi?n th? d?y d? tru?ng UserID, Password và hai nút Login, Reset.","Trang Login hi?n th? d?y d? các thành ph?n: UserID, Password, Login và Reset.",PASS,,,,,,,,,,,,,,
+TC_LOGIN_002,Ðang nh?p v?i UserID và Password h?p l?,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
+Password: rugUqYs","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID h?p l?.
+5. Nh?p Password h?p l?.
+6. Nh?n Login.
+7. Ch? trang ph?n h?i.
+8. Ki?m tra trang sau dang nh?p.","Ðang nh?p thành công, h? th?ng chuy?n d?n trang Manager ","Ðang nh?p thành công, h? th?ng chuy?n d?n trang Manager.",PASS,,,,,,,,,,,,,,
+TC_LOGIN_003,Ðang nh?p v?i UserID không h?p l? và Password h?p l?,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: invalid123
+Password: rugUqYs","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID không h?p l?.
+5. Nh?p Password h?p l?.
+6. Nh?n Login.
+7. Ch? ph?n h?i.
+8. Ki?m tra thông báo l?i ho?c tr?ng thái trang.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không cho phép truy c?p trang Manager.,H? th?ng hi?n th? h?p tho?i thông báo User or Password is not valid.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_004,Ðang nh?p v?i UserID h?p l? và Password không h?p l?,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
+Password: wrong123","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID h?p l?.
+5. Nh?p Password không h?p l?.
+6. Nh?n Login.
+7. Ch? ph?n h?i.
+8. Ki?m tra thông báo l?i ho?c tr?ng thái trang.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không cho phép truy c?p trang Manager.,H? th?ng hi?n th? h?p tho?i thông báo User or Password is not valid.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_005,Ðang nh?p v?i c? UserID và Password không h?p l?,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: invalid123
+Password: wrong123","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID không h?p l?.
+5. Nh?p Password không h?p l?.
+6. Nh?n Login.
+7. Ch? ph?n h?i.
+8. Ki?m tra thông báo l?i ho?c tr?ng thái trang.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không cho phép truy c?p trang Manager.,H? th?ng hi?n th? h?p tho?i thông báo User or Password is not valid.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_006,Ðang nh?p khi d? tr?ng c? hai tru?ng,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: r?ng
+Password: r?ng","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Ð? tr?ng UserID và Password.
+5. Nh?n Login.
+6. X? lý h?p tho?i thông báo n?u xu?t hi?n.
+7. Ki?m tra tr?ng thái trang.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không cho phép truy c?p trang Manager khi c? hai tru?ng d? tr?ng.,H? th?ng hi?n th? h?p tho?i thông báo User or Password is not valid khi c? hai tru?ng d? tr?ng.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_007,Ðang nh?p khi d? tr?ng UserID,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: r?ng
+Password: rugUqYs","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Ð? tr?ng UserID.
+5. Nh?p Password h?p l?.
+6. Nh?n Login.
+7. X? lý h?p tho?i thông báo n?u xu?t hi?n.
+8. Ki?m tra tr?ng thái trang.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không th?c hi?n dang nh?p khi tru?ng UserID d? tr?ng.,H? th?ng hi?n th? h?p tho?i thông báo User or Password is not valid khi UserID d? tr?ng.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_008,Ðang nh?p khi d? tr?ng Password,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
+Password: r?ng","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID h?p l?.
+5. Ð? tr?ng Password.
+6. Nh?n Login.
+7. X? lý h?p tho?i thông báo n?u xu?t hi?n.
+8. Ki?m tra tr?ng thái trang.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không th?c hi?n dang nh?p khi tru?ng Password d? tr?ng.,H? th?ng hi?n th? h?p tho?i thông báo User or Password is not valid khi Password d? tr?ng.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_009,Ðang nh?p v?i UserID có kho?ng tr?ng ? cu?i,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: ""mngr670320 ""
+Password: rugUqYs","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID có m?t d?u cách ? cu?i.
+5. Nh?p Password h?p l?.
+6. Nh?n Login.
+7. Ch? ph?n h?i.
+8. Ki?m tra k?t qu? dang nh?p.",Ðang nh?p thành công và chuy?n d?n trang Manager dù UserID có m?t kho?ng tr?ng ? cu?i.,Ðang nh?p thành công và chuy?n d?n trang Manager dù UserID có m?t kho?ng tr?ng ? cu?i.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_010,Ðang nh?p v?i Password có kho?ng tr?ng ? cu?i,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
+Password:  ""rugUqYs ""","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID h?p l?.
+5. Nh?p Password có m?t d?u cách ? cu?i.
+6. Nh?n Login.
+7. Ch? ph?n h?i.
+8. Ki?m tra k?t qu? dang nh?p.",H? th?ng hi?n th? thông báo dang nh?p không h?p l?  "User or Password is not valid" do Password có thêm kho?ng tr?ng ? cu?i.,Ðang nh?p thành công và chuy?n d?n trang Manager dù Password có m?t kho?ng tr?ng ? cu?i.,FAIL,,,,,,,,,,,,,,
+TC_LOGIN_011,Ki?m tra ch?c nang Reset,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
+Password: rugUqYs","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID.
+5. Nh?p Password.
+6. Nh?n Reset.
+7. Ki?m tra n?i dung hai tru?ng nh?p li?u.","Hai tru?ng UserID và Password du?c xóa n?i dung, tr? v? tr?ng thái r?ng sau khi nh?n Reset.","Sau khi nh?n Reset, n?i dung trong c? hai tru?ng UserID và Password du?c xóa.",PASS,,,,,,,,,,,,,,
+TC_LOGIN_012,Ki?m tra Password du?c che khi nh?p,Có tài kho?n h?p l? và còn hi?u l?c.,Password: rugUqYs,"1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p Password vào tru?ng Password.
+5. Ki?m tra thu?c tính type c?a tru?ng Password.",N?i dung Password du?c hi?n th? du?i d?ng ký t? che "d?u ch?m ho?c d?u tròn",Password du?c che b?ng ký t? ?n khi nh?p vào tru?ng Password.,PASS,,,,,,,,,,,,,,
+TC_LOGIN_013,Ðang nh?p b?ng phím Enter,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
+Password: rugUqYs","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID h?p l?.
+5. Nh?p Password h?p l?.
+6. Nh?n phím Enter t?i tru?ng Password.
+7. Ch? ph?n h?i.
+8. Ki?m tra k?t qu? dang nh?p.","Khi nh?n Enter t?i tru?ng Password, h? th?ng th?c hi?n dang nh?p và chuy?n d?n trang Manager n?u thông tin h?p l?.","Nh?n Enter t?i tru?ng Password, h? th?ng th?c hi?n dang nh?p thành công và chuy?n d?n trang Manager.",PASS,,,,,,,,,,,,,,
+TC_LOGIN_014,"Ki?m tra phân bi?t ch? hoa, ch? thu?ng c?a UserID",Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: MNGR670320
+Password: rugUqYs","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID vi?t hoa toàn b?.
+5. Nh?p Password h?p l?.
+6. Nh?n Login.
+7. Ch? ph?n h?i.
+8. Ki?m tra k?t qu? dang nh?p.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không cho phép truy c?p trang Manager.,Ðang nh?p thành công và chuy?n d?n trang Manager dù UserID du?c nh?p b?ng ch? in hoa toàn b?.,FAIL,,,,,,,,,,,,,,
+TC_LOGIN_015,"Ki?m tra phân bi?t ch? hoa, ch? thu?ng c?a Password",Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
+Password: RUGUQYS","1. M? Chrome.
+2. Nh?p URL và nh?n Enter.
+3. Ch? trang Login hi?n th?.
+4. Nh?p UserID h?p l?.
+5. Nh?p Password vi?t hoa toàn b?.
+6. Nh?n Login.
+7. Ch? ph?n h?i.
+8. Ki?m tra k?t qu? dang nh?p.",H? th?ng hi?n th? thông báo l?i dang nh?p "  User or Password is not valid" và không cho phép truy c?p trang Manager.,Ðang nh?p thành công và chuy?n d?n trang Manager dù Password du?c nh?p b?ng ch? in hoa toàn b?.,FAIL,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,

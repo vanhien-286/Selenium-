@@ -1,0 +1,23 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python and pytest generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local test outputs
+Source_Code/test_result.csv
+Source_Code/report.html
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# VS Code-managed files, unrelated to this Selenium project
+.github/modernize/.runtime/
+
