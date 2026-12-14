@@ -11,7 +11,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-
 DATA_FILE = os.path.join(os.path.dirname(__file__), "data_web.csv")
 BASE_URL = "https://www.demo.guru99.com/V4/"
 VALID_USER_ID = "mngr670320"
@@ -27,7 +26,7 @@ PASSWORD = (By.NAME, "password")
 LOGIN_BUTTON = (By.NAME, "btnLogin")
 RESET_BUTTON = (By.NAME, "btnReset")
 
-TEST_CREDENTIALS = {
+TEST_CREDENTIALS = { 
     "TC_LOGIN_001": ("", ""),
     "TC_LOGIN_002": (VALID_USER_ID, VALID_PASSWORD),
     "TC_LOGIN_003": (INVALID_USER_ID, VALID_PASSWORD),
@@ -67,6 +66,9 @@ def load_test_cases():
         raise ValueError(f"Could not find the 'TC ID' header in {DATA_FILE}")
 
     header = [column.strip() for column in rows[header_index]]
+    if "Expected Result" not in header:
+        raise ValueError(f"CSV must contain an 'Expected Result' column: {DATA_FILE}")
+
     cases = []
     for values in rows[header_index + 1 :]:
         if not values or not re.fullmatch(r"TC_LOGIN_\d{3}", values[0].strip()):
@@ -74,6 +76,9 @@ def load_test_cases():
         case = dict(zip(header, values))
         case["id"] = case["TC ID"].strip()
         case["description"] = case["Test Case"].strip()
+        case["expected_result"] = case["Expected Result"].strip()
+        if not case["expected_result"]:
+            raise ValueError(f"Missing Expected Result for {case['id']}")
         if case["id"] not in TEST_CREDENTIALS:
             raise ValueError(f"No credentials configured for {case['id']}")
         case["credentials"] = {
@@ -82,13 +87,34 @@ def load_test_cases():
         }
         cases.append(case)
 
-    if len(cases) != 15:
-        raise ValueError(f"Expected 15 test cases in {DATA_FILE}, found {len(cases)}")
-
     return cases
 
 
 TEST_CASES = load_test_cases()
+
+
+def expected_behavior(case):
+    expected = case["expected_result"].casefold()
+    if "trang login" in expected:
+        return "page"
+    if "reset" in expected:
+        return "reset"
+    if "password" in expected and "che" in expected:
+        return "masked_password"
+    if "not valid" in expected:
+        return "rejected_login"
+    if "manager" in expected:
+        return "successful_login"
+    raise ValueError(
+        f"Unsupported Expected Result for {case['id']}: {case['expected_result']}"
+    )
+
+
+def cases_with_behavior(behavior):
+    return [
+        case for case in TEST_CASES
+        if expected_behavior(case) == behavior
+    ]
 
 
 @pytest.fixture
@@ -128,69 +154,105 @@ def submit_and_get_outcome(driver):
         return "no_response", driver.current_url
 
 
-@pytest.mark.parametrize("case", TEST_CASES, ids=lambda case: case["id"])
-def test_login_function(driver, case, record_property):
-    test_id = case["id"]
-    credentials = case["credentials"]
+def open_login_form(driver):
     wait = WebDriverWait(driver, WAIT_TIME)
     open_login_page(driver)
-
     user_id = wait.until(EC.presence_of_element_located(USER_ID))
     password = wait.until(EC.presence_of_element_located(PASSWORD))
-    buttons = driver.find_elements(By.CSS_SELECTOR, "input[type='submit'], input[type='reset']")
+    return wait, user_id, password
 
-    if test_id == "TC_LOGIN_001":
-        assert user_id.is_displayed() and password.is_displayed()
-        assert len(buttons) == 2
-        record_property("actual_result", "Login page displays UserID, Password, Login and Reset.")
-        return
 
-    if test_id == "TC_LOGIN_011":
-        if credentials["userid"]:
-            user_id.send_keys(credentials["userid"])
-        if credentials["password"]:
-            password.send_keys(credentials["password"])
-        driver.find_element(*RESET_BUTTON).click()
-        actual = f"After Reset: UserID={user_id.get_attribute('value')!r}, Password={password.get_attribute('value')!r}"
-        record_property("actual_result", actual)
-        assert user_id.get_attribute("value") == ""
-        assert password.get_attribute("value") == ""
-        return
-
-    if test_id == "TC_LOGIN_012":
-        password.send_keys(credentials["password"])
-        actual = f"Password input type is {password.get_attribute('type')!r}."
-        record_property("actual_result", actual)
-        assert password.get_attribute("type") == "password"
-        return
-
+def enter_credentials(user_id, password, credentials):
     if credentials["userid"]:
         user_id.send_keys(credentials["userid"])
     if credentials["password"]:
         password.send_keys(credentials["password"])
 
-    if test_id == "TC_LOGIN_013":
+
+def expected_alert_message(case):
+    match = re.search(r'"([^"]+)"', case["expected_result"])
+    if match is None:
+        raise ValueError(
+            f"Expected Result for {case['id']} does not specify an alert message"
+        )
+    return match.group(1).strip()
+
+
+@pytest.mark.parametrize(
+    "case", cases_with_behavior("page"), ids=lambda case: case["id"]
+)
+def test_login_page_elements(driver, case, record_property):
+    _, user_id, password = open_login_form(driver)
+    buttons = driver.find_elements(By.CSS_SELECTOR, "input[type='submit'], input[type='reset']")
+    assert user_id.is_displayed() and password.is_displayed()
+    assert len(buttons) == 2
+    record_property(
+        "actual_result",
+        "Login page displays UserID, Password, Login and Reset.",
+    )
+
+
+@pytest.mark.parametrize(
+    "case", cases_with_behavior("reset"), ids=lambda case: case["id"]
+)
+def test_reset_button(driver, case, record_property):
+    _, user_id, password = open_login_form(driver)
+    enter_credentials(user_id, password, case["credentials"])
+    driver.find_element(*RESET_BUTTON).click()
+    actual = (
+        f"After Reset: UserID={user_id.get_attribute('value')!r}, "
+        f"Password={password.get_attribute('value')!r}"
+    )
+    record_property("actual_result", actual)
+    assert user_id.get_attribute("value") == ""
+    assert password.get_attribute("value") == ""
+
+
+@pytest.mark.parametrize(
+    "case", cases_with_behavior("masked_password"), ids=lambda case: case["id"]
+)
+def test_password_is_masked(driver, case, record_property):
+    _, _, password = open_login_form(driver)
+    password.send_keys(case["credentials"]["password"])
+    actual = f"Password input type is {password.get_attribute('type')!r}."
+    record_property("actual_result", actual)
+    assert password.get_attribute("type") == "password"
+
+
+def submit_login_case(driver, case, wait, user_id, password):
+    enter_credentials(user_id, password, case["credentials"])
+    if "enter" in case.get("Test Steps", "").casefold():
         password.send_keys("\n")
     else:
         wait.until(EC.element_to_be_clickable(LOGIN_BUTTON)).click()
-
     time.sleep(LOGIN_HOLD_SECONDS)
-    result, response = submit_and_get_outcome(driver)
+    return submit_and_get_outcome(driver)
 
-    if test_id in {"TC_LOGIN_002", "TC_LOGIN_009", "TC_LOGIN_013"}:
-        if result == "alert":
-            driver.switch_to.alert.accept()
-            actual = f"Login was rejected; alert: {response}"
-            record_property("actual_result", actual)
-            pytest.fail(actual)
-        if result != "success":
-            actual = "No login response; browser remained on the current page."
-            record_property("actual_result", actual)
-            pytest.fail(actual)
-        actual = "Login succeeded; Manager page displayed."
+
+@pytest.mark.parametrize(
+    "case", cases_with_behavior("successful_login"), ids=lambda case: case["id"]
+)
+def test_login_expected_to_succeed(driver, case, record_property):
+    wait, user_id, password = open_login_form(driver)
+    result, response = submit_login_case(driver, case, wait, user_id, password)
+    if result == "alert":
+        driver.switch_to.alert.accept()
+        actual = f"Login was rejected; alert: {response}"
         record_property("actual_result", actual)
-        return
+        pytest.fail(actual)
+    if result != "success":
+        actual = "No login response; browser remained on the current page."
+        record_property("actual_result", actual)
+        pytest.fail(actual)
+    record_property("actual_result", "Login succeeded; Manager page displayed.")
 
+
+@pytest.mark.parametrize(
+    "case", cases_with_behavior("rejected_login"), ids=lambda case: case["id"]
+)
+def test_login_with_invalid_credentials(driver, case, record_property):
+    wait, user_id, password = open_login_form(driver)
+    result, response = submit_login_case(driver, case, wait, user_id, password)
     if result == "success":
         actual = "Login succeeded unexpectedly; Manager page displayed."
         record_property("actual_result", actual)
@@ -203,8 +265,8 @@ def test_login_function(driver, case, record_property):
     driver.switch_to.alert.accept()
     actual = f"Login rejected; alert: {response}"
     record_property("actual_result", actual)
+    assert response.casefold() == expected_alert_message(case).casefold()
     assert MANAGER_PATH not in driver.current_url
-    assert "not valid" in response.casefold()
 
 
 if __name__ == "__main__":

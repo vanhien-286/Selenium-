@@ -22,7 +22,7 @@ Password: rugUqYs","1. M? Chrome.
 5. Nh?p Password h?p l?.
 6. Nh?n Login.
 7. Ch? ph?n h?i.
-8. Ki?m tra thông báo l?i ho?c tr?ng thái trang.","H? th?ng hi?n th? thông báo l?i dang nh?p "" User or Password is not valid"" và không cho phép truy c?p trang Manager.",Login rejected; alert: User or Password is not valid,Fail
+8. Ki?m tra thông báo l?i ho?c tr?ng thái trang.","H? th?ng hi?n th? thông báo l?i dang nh?p "" User or Password is not valid"" và không cho phép truy c?p trang Manager.",Login rejected; alert: User or Password is not valid,Pass
 TC_LOGIN_004,Ðang nh?p v?i UserID h?p l? và Password không h?p l?,Có tài kho?n h?p l? và còn hi?u l?c.,"UserID: mngr670320
 Password: wrong123","1. M? Chrome.
 2. Nh?p URL và nh?n Enter.
