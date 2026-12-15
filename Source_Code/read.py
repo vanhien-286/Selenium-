@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 
-DATA_FILE = Path(__file__).resolve().parent / "data_web.csv"
+DATA_FILE = Path(__file__).resolve().parent / "data_test.csv"
 TABLE_COLUMNS = ("TC ID", "Test Case", "Status")
 
 

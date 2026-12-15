@@ -5,7 +5,7 @@ import time
 import pytest
 
 
-DATA_FILE = os.path.join(os.path.dirname(__file__), "data_web.csv")
+DATA_FILE = os.path.join(os.path.dirname(__file__), "data_test.csv")
 BETWEEN_TESTS_SECONDS = float(os.environ.get("SELENIUM_BETWEEN_TESTS_SECONDS", "2"))
 results = []
 
@@ -18,7 +18,7 @@ def pytest_collection_finish(session):
     if not items:
         return
 
-    print(f"Loaded {len(items)} test cases from data_web.csv:")
+    print(f"Loaded {len(items)} test cases from data_test.csv:")
     for item in items:
         case = item.callspec.params["case"]
         print(f"  {item.callspec.id}: {case['description']}")

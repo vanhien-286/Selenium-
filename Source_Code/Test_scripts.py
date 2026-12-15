@@ -11,7 +11,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-DATA_FILE = os.path.join(os.path.dirname(__file__), "data_web.csv")
+DATA_FILE = os.path.join(os.path.dirname(__file__), "data_test.csv")
 BASE_URL = "https://www.demo.guru99.com/V4/"
 VALID_USER_ID = "mngr670320"
 VALID_PASSWORD = "rugUqYs"
@@ -111,18 +111,20 @@ def expected_behavior(case):
 
 
 def cases_with_behavior(behavior):
-    return [
-        case for case in TEST_CASES
-        if expected_behavior(case) == behavior
-    ]
+    result = []
+    for case in TEST_CASES:
+        if expected_behavior(case) == behavior:
+            result.append(case)
+
+    return result
 
 
 @pytest.fixture
 def driver():
     options = webdriver.ChromeOptions()
-    options.add_argument("--start-maximized")
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--start-maximized")  
+    options.add_argument("--no-sandbox") #Tắt cơ chế Sandbox của Chrome. Sandbox là cơ chế bảo mật giúp cô lập các tiến trình của trình duyệt, hạn chế tác động của mã độc đến hệ thống.
+    options.add_argument("--disable-dev-shm-usage") #Yêu cầu Chrome không sử dụng /dev/shm theo cách mặc định mà chuyển sang sử dụng vùng lưu trữ tạm khác.
     options.set_capability("unhandledPromptBehavior", "ignore")
     browser = webdriver.Chrome(options=options)
     browser.set_page_load_timeout(WAIT_TIME)

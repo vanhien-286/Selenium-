@@ -2,7 +2,7 @@
 
 Dự án tự động kiểm thử chức năng đăng nhập trên website demo Guru99 Bank bằng
 Python, Selenium WebDriver và pytest. Test case được đọc từ
-`Source_Code/data_web.csv`; sau mỗi lần chạy, kết quả thực tế và trạng thái
+`Source_Code/data_test.csv`; sau mỗi lần chạy, kết quả thực tế và trạng thái
 được ghi lại vào file CSV này.
 
 ## 1. Công nghệ và yêu cầu
@@ -112,32 +112,32 @@ Các lệnh trong phần này chạy từ thư mục gốc dự án.
 Chạy tất cả test case:
 
 ```powershell
-python .\Source_Code\test_login_online.py
+python .\Source_Code\Test_scripts.py
 ```
 
 Chạy một test case theo mã, ví dụ `TC_LOGIN_008`:
 
 ```powershell
-python .\Source_Code\test_login_online.py -k TC_LOGIN_008
+python .\Source_Code\Test_scripts.py -k TC_LOGIN_008
 ```
 
 Chạy nhiều test case cùng lúc:
 
 ```powershell
-python .\Source_Code\test_login_online.py -k "TC_LOGIN_002 or TC_LOGIN_003"
+python .\Source_Code\Test_scripts.py -k "TC_LOGIN_002 or TC_LOGIN_003"
 ```
 
 Nếu không bật môi trường ảo, gọi trực tiếp Python của môi trường:
 
 ```powershell
-.\.venv\Scripts\python.exe .\Source_Code\test_login_online.py
-.\.venv\Scripts\python.exe .\Source_Code\test_login_online.py -k TC_LOGIN_008
+.\.venv\Scripts\python.exe .\Source_Code\Test_scripts.py
+.\.venv\Scripts\python.exe .\Source_Code\Test_scripts.py -k TC_LOGIN_008
 ```
 
 Có thể kiểm tra danh sách test được pytest nhận diện mà không khởi chạy Chrome:
 
 ```powershell
-python -m pytest --collect-only -q .\Source_Code\test_login_online.py
+python -m pytest --collect-only -q .\Source_Code\Test_scripts.py
 ```
 
 ### Chạy khi PowerShell đang ở `Source_Code`
@@ -145,20 +145,20 @@ python -m pytest --collect-only -q .\Source_Code\test_login_online.py
 Nếu đã bật môi trường ảo:
 
 ```powershell
-python .\test_login_online.py
-python .\test_login_online.py -k TC_LOGIN_008
+python .\Test_scripts.py
+python .\Test_scripts.py -k TC_LOGIN_008
 ```
 
 Nếu chưa bật môi trường ảo, từ thư mục `Source_Code` gọi Python ở thư mục gốc:
 
 ```powershell
-..\.venv\Scripts\python.exe .\test_login_online.py
+..\.venv\Scripts\python.exe .\Test_scripts.py
 ```
 
 Với môi trường tên `venv`, thay đường dẫn trên bằng:
 
 ```powershell
-..\venv\Scripts\python.exe .\test_login_online.py
+..\venv\Scripts\python.exe .\Test_scripts.py
 ```
 
 ## 6. Tuỳ chỉnh thời gian và xem kết quả
@@ -171,7 +171,7 @@ trong PowerShell:
 ```powershell
 $env:SELENIUM_OBSERVE_SECONDS = "5"
 $env:SELENIUM_BETWEEN_TESTS_SECONDS = "3"
-python .\Source_Code\test_login_online.py
+python .\Source_Code\Test_scripts.py
 ```
 
 Để hiển thị danh sách test case cùng trạng thái/kết quả gần nhất:
@@ -180,7 +180,7 @@ python .\Source_Code\test_login_online.py
 python .\Source_Code\read.py
 ```
 
-Trạng thái và kết quả được ghi vào `Source_Code/data_web.csv`. Hãy đóng CSV
+Trạng thái và kết quả được ghi vào `Source_Code/data_test.csv`. Hãy đóng CSV
 trong Excel/WPS trước khi chạy để tránh ứng dụng khác khoá file. Vì CSV được
 cập nhật sau khi chạy, hãy xem lại thay đổi của file trước khi commit.
 
@@ -193,14 +193,14 @@ selenium/
 ├── pytest.ini
 └── Source_Code/
     ├── conftest.py
-    ├── data_web.csv
+    ├── data_test.csv
     ├── read.py
-    └── test_login_online.py
+    └── Test_scripts.py
 ```
 
-- `Source_Code/test_login_online.py`: cấu hình Selenium, tải test case và thực
+- `Source_Code/Test_scripts.py`: cấu hình Selenium, tải test case và thực
   hiện các kiểm tra.
-- `Source_Code/data_web.csv`: mô tả, dữ liệu và expected result của test case;
+- `Source_Code/data_test.csv`: mô tả, dữ liệu và expected result của test case;
   đồng thời lưu actual result và trạng thái sau khi chạy.
 - `Source_Code/conftest.py`: tuỳ chỉnh hiển thị kết quả pytest và cập nhật CSV.
 - `Source_Code/read.py`: in bảng test case và kết quả gần nhất trong terminal.
@@ -212,13 +212,13 @@ Nhóm có 5 thành viên. Bảng dưới đây là mẫu phân công theo hạng
 hãy thay `Thành viên 1` đến `Thành viên 5` bằng họ tên thật và điều chỉnh nội
 dung cho khớp với đóng góp thực tế của nhóm.
 
-| Thành viên | Đóng góp |
-|---|---|
-| Thành viên 1 - `<họ tên>` | Phân tích yêu cầu, xây dựng danh sách test case và expected result. |
-| Thành viên 2 - `<họ tên>` | Xây dựng test tự động Selenium cho luồng đăng nhập và kiểm tra phản hồi. |
-| Thành viên 3 - `<họ tên>` | Bổ sung kiểm thử giao diện đăng nhập, nút Reset và che mật khẩu. |
+| Thành viên                | Đóng góp                                                                   |
+| ------------------------- | -------------------------------------------------------------------------- |
+| Thành viên 1 - `<họ tên>` | Phân tích yêu cầu, xây dựng danh sách test case và expected result.        |
+| Thành viên 2 - `<họ tên>` | Xây dựng test tự động Selenium cho luồng đăng nhập và kiểm tra phản hồi.   |
+| Thành viên 3 - `<họ tên>` | Bổ sung kiểm thử giao diện đăng nhập, nút Reset và che mật khẩu.           |
 | Thành viên 4 - `<họ tên>` | Tích hợp pytest, đọc dữ liệu CSV và lưu actual result/trạng thái kiểm thử. |
-| Thành viên 5 - `<họ tên>` | Kiểm tra chạy thử, chuẩn bị hướng dẫn cài đặt và tài liệu dự án. |
+| Thành viên 5 - `<họ tên>` | Kiểm tra chạy thử, chuẩn bị hướng dẫn cài đặt và tài liệu dự án.           |
 
 ## 9. Lưu ý
 
